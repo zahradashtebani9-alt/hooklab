@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOOK LAB | آزمایشگاه قلاب‌نویسی | Roshana studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF7F9;--card:#fff;--tx:#12264A;--mu:#5B6F8C;--pr:#6FBFCF;--pr2:#D9F0F4;--nv:#12264A;--ac:#D9A520;--bd:#D5E6EB;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1830;--card:#132A4C;--tx:#E8F2F6;--mu:#9DB2CC;--pr:#6FBFCF;--pr2:#1B3A5E;--nv:#E8F2F6;--ac:#E5B93A;--bd:#24426B;--on:#0B1830}}
+:root[data-theme="dark"]{--bg:#0B1830;--card:#132A4C;--tx:#E8F2F6;--mu:#9DB2CC;--pr:#6FBFCF;--pr2:#1B3A5E;--nv:#E8F2F6;--ac:#E5B93A;--bd:#24426B;--on:#0B1830}
+*{box-sizing:border-box}html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;padding-bottom:80px}
+main{max-width:720px;margin:auto;padding:16px}
+h1,h2,h3{margin:.3em 0}.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin:12px 0;animation:up .35s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hero{background:linear-gradient(135deg,#12264A,#2B5C7D);color:#fff;text-align:center;border:0}
+.logo{font-weight:800;font-size:2rem;letter-spacing:2px;direction:ltr}.logo b{color:var(--ac)}
+.tag{color:#F2D77A;font-weight:600}.mu{color:var(--mu);font-size:.92rem}
+.btn{font:inherit;font-weight:600;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;background:var(--pr);color:#0B1830;text-decoration:none;display:inline-block}
+.btn.ac{background:var(--ac);color:#12264A}.btn.gh{background:var(--pr2);color:var(--tx)}.btn.dn{background:#C0392B;color:#fff}.btn.sm{padding:4px 12px;font-size:.85rem}
+.bar{height:12px;background:var(--pr2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--ac));transition:width .6s}
+.hero .bar{background:#ffffff30}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.dot{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:var(--pr2);color:var(--tx);text-decoration:none;font-weight:600;border:2px solid transparent}
+.dot.done{background:var(--pr);color:#0B1830;animation:pop .5s}.dot.cur{border-color:var(--ac)}
+textarea,input,select{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:6px 0}
+textarea{min-height:170px}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{color:var(--mu);text-decoration:none;text-align:center;font-size:.8rem;padding:2px 10px}nav a.on{color:var(--tx);font-weight:800}nav a span{display:block;font-size:1.3rem;line-height:1.3}
+.ex{background:var(--pr2);border-radius:12px;padding:8px 12px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--pr2);border-radius:99px;padding:1px 10px;font-size:.8rem}
+#modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:9;padding:20px}#modal.on{display:grid}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--nv);color:var(--on);padding:8px 18px;border-radius:99px;opacity:0;transition:.3s;z-index:10;pointer-events:none}#toast.on{opacity:1}
+ol{padding-inline-start:22px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="modal"><div class="card" style="max-width:340px"><h3>بازنشانی برنامه</h3><p>همه پیشرفت و نوشته‌های ۱۴ روزه پاک می‌شود. مطمئنی؟</p><div class="row"><button class="btn dn" onclick="doReset()">بله، پاک کن</button><button class="btn gh" onclick="modal(0)">انصراف</button></div></div></div>
+<div id="toast"></div>
+<script>
+const DAYS=[
+["نوشتن ۲۰ قلاب کنجکاوی‌برانگیز","با ساختن یک «شکاف اطلاعاتی»، مخاطب را برای شنیدن ادامه نگه می‌داری.","یادگرفتن ایجاد کنجکاوی بدون کلیک‌بیت","یک موضوع از کار خودت انتخاب کن|۲۰ جمله بنویس که نیمی از جواب را پنهان نگه می‌دارد|۳ قلاب برتر را علامت بزن و دلیلش را بنویس"],
+["نوشتن قلاب با محوریت مشکلات مخاطب","مخاطب وقتی می‌ایستد که حس کند درد خودش را می‌بینی.","شناسایی و نام‌بردن مشکل واقعی مخاطب","۵ مشکل رایج مخاطبت را فهرست کن|برای هر کدام یک قلاب «درد» بنویس|قلاب‌ها را با زبان خود مخاطب بازنویسی کن"],
+["تمرین قلاب‌های باورشکن","باوری رایج را به چالش بکش تا مخاطب بخواهد دفاع یا بررسی کند.","نوشتن جمله‌هایی که باور غلط را می‌شکنند","۵ باور غلط در حوزه‌ات پیدا کن|هر کدام را در قالب «همه فکر می‌کنند X، اما…» بنویس|محترمانه‌ترین و جذاب‌ترین را انتخاب کن"],
+["تمرین قلاب داستانی","شروع از میانه ماجرا، مخاطب را بی‌اختیار وارد داستان می‌کند.","شروع‌کردن با صحنه و لحظه، نه مقدمه","یک اتفاق واقعی از تجربه‌ات انتخاب کن|جمله اول را از بحرانی‌ترین لحظه شروع کن|۵ نسخه با شروع‌های متفاوت بنویس"],
+["تمرین قلاب‌های عددی و لیستی","عدد به ذهن قول یک ساختار روشن و کوتاه می‌دهد.","نوشتن قلاب‌های عددی دقیق و باورپذیر","۱۰ عدد مرتبط با موضوعت انتخاب کن (مثلاً ۳ اشتباه، ۷ روز)|۱۰ قلاب بنویس|عددهای عجیب‌تر را امتحان کن (۷ به‌جای ۱۰)"],
+["تحلیل ۱۰ ریلز موفق خارجی","با کالبدشکافی قلاب‌های موفق، الگوها را یاد می‌گیری.","استخراج الگوی ۳ ثانیه اول","۱۰ ریلز پربازدید حوزه‌ات را پیدا کن|جمله و تصویر ثانیه اول هرکدام را اینجا بنویس|نوع تکنیک را مشخص و الگو را با زبان خودت بازنویسی کن"],
+["بازنویسی ۱۰ قلاب ضعیف","قلاب ضعیف معمولاً کلی، طولانی یا معرفی‌محور است.","تبدیل جمله‌های معمولی به قلاب‌های تیز","۱۰ قلاب قدیمی خودت را اینجا بنویس|ایراد هرکدام را مشخص کن|نسخه جدید را کوتاه‌تر و مشخص‌تر بنویس"],
+["نوشتن قلاب برای فروش محصولات هنری","فروش اثر هنری یعنی فروش حس، داستان و نتیجه، نه فقط محصول.","قلاب‌هایی که تماشاگر را به خریدار نزدیک می‌کند","یک اثر یا محصول خودت را انتخاب کن|۳ قلاب داستان، ۳ قلاب نتیجه و ۳ قلاب غافلگیری بنویس|بهترین را با یک دعوت به اقدام ترکیب کن"],
+["نوشتن قلاب برای محتوای آموزشی","محتوای آموزشی باید در همان ثانیه اول وعده یک یادگیری مشخص بدهد.","وعده روشن و سریع در محتوای آموزشی","موضوع یک آموزش کوتاه انتخاب کن|۸ قلاب با فرمول «چطور X را بدون Y انجام بدهی» بنویس|نتیجه ملموس را به قلاب اضافه کن"],
+["نوشتن قلاب برای محتوای سرگرم‌کننده","طنز و سرگرمی با غافلگیری و موقعیت آشنا شروع می‌شود.","ساخت قلاب‌های بامزه و قابل‌بازنشر","۵ موقعیت آشنای روزمره حوزه‌ات را بنویس|برای هرکدام یک قلاب بامزه یا اغراق‌آمیز بنویس|یکی را به سناریوی ۱۵ ثانیه‌ای تبدیل کن"],
+["نوشتن ۳ مدل قلاب برای یک موضوع","یک موضوع، چند زاویه. تست‌کردن زاویه‌ها قدرت انتخاب تو را بالا می‌برد.","دیدن یک ایده از سه زاویه متفاوت","یک موضوع انتخاب کن|یک قلاب کنجکاوی، یک قلاب درد و یک قلاب عددی بنویس|نظر بگیر یا حدس بزن کدام بهتر عمل می‌کند و چرا"],
+["تمرین قلاب‌های تصویری و متنی","قلاب فقط جمله نیست؛ تصویر اول و متن روی ویدیو هم قلاب است.","هماهنگ‌کردن تصویر و متن شروع محتوا","۵ صحنه شروع جذاب (تصویری) توصیف کن|برای هرکدام متن کوتاه روی صفحه (حداکثر ۷ کلمه) بنویس|بهترین ترکیب را انتخاب کن"],
+["انتشار محتوا و بررسی عملکرد قلاب‌ها","تا منتشر نکنی نمی‌فهمی کدام قلاب کار می‌کند.","تست واقعی قلاب‌ها","۲ تا ۳ محتوا با قلاب‌های متفاوت منتشر کن|بعد از ۲۴ ساعت بازدید و نگه‌داشت ثانیه‌های اول را یادداشت کن|نتایج را اینجا بنویس"],
+["تحلیل نتایج و بازنویسی قلاب‌های ضعیف","داده‌ها به تو می‌گویند چه چیزی را نگه داری و چه چیزی را عوض کنی.","ساخت چرخه یادگیری مداوم","قلاب‌های برنده و بازنده را مشخص کن|الگوی مشترک برنده‌ها را بنویس|بازنده‌ها را بازنویسی و برنامه قدم بعدی را مشخص کن"]];
+const TECH=[
+["قلاب کنجکاوی","شکاف اطلاعاتی می‌سازد؛ بخشی از پاسخ را نگه می‌دارد.","[نتیجه جذاب] + [بخش پنهان]","چیزی که هیچ‌کس درباره [موضوع] نمی‌گوید…|دلیل واقعی اینکه کارهایت دیده نمی‌شود، رنگ نیست|من این یک کار را عوض کردم و فروشم دو برابر شد","۱۰ قلاب با فرمول «چیزی که…» بنویس."],
+["قلاب درد و مشکل","مشکلی را می‌گوید که مخاطب هر روز حس می‌کند.","[مشکل مخاطب] + [اگر هنوز…]","خسته‌ای از اینکه هر پست‌ت ۵۰ بازدید می‌گیرد؟|اگر مدام ایده کم می‌آوری، این را ببین|چرا هر چه می‌نویسی تمام نمی‌شود؟","۵ مشکل مخاطبت را با زبان خودش بنویس."],
+["قلاب نتیجه و منفعت","نتیجه مشخص را اول می‌گوید.","[نتیجه] در [زمان] بدون [مانع]","در ۷ روز قلاب‌هایت را حرفه‌ای کن|بدون ابزار گران، عکس‌هایت را فروشی کن|با ۱۰ دقیقه تمرین، اعتماد به نفس جلوی دوربین بگیر","برای محصول خودت ۵ قلاب با فرمول بالا بنویس."],
+["قلاب غافلگیری","با جمله‌ای غیرمنتظره ذهن را تکان می‌دهد.","[جمله عجیب یا متضاد]","بهترین نقاشی‌ام را وسط شلوغی ساختم|ضعیف‌ترین کارم پرفروش‌ترین‌شان شد|دیشب تمام آثارم را حذف کردم","۵ جمله متضاد درباره کار خودت بنویس."],
+["قلاب داستانی","از میانه ماجرا شروع می‌کند.","[لحظه بحران] + [چه شد؟]","ساعت ۳ شب بود و پیج‌م هک شده بود…|مشتری پول را پس خواست و من فهمیدم…|اولین نمایشگاهم فقط یک بازدیدکننده داشت","یک خاطره واقعی را از میانه آن شروع کن."],
+["قلاب هشدار","از یک خطر یا اشتباه رایج هشدار می‌دهد.","توقف! [اشتباه رایج] + [هزینه]","قبل از پست بعدی این اشتباه را نکن|این ۳ جمله شروع ویدیو را می‌کُشد|اگر هنوز این کار را می‌کنی، بازدیدت پایین می‌ماند","۵ اشتباه رایج حوزه‌ات را به هشدار تبدیل کن."],
+["قلاب مقایسه‌ای","دو چیز را کنار هم می‌گذارد.","[الف] در برابر [ب]: [نتیجه]","قلاب ضعیف در برابر قلاب قوی: فقط یک کلمه فرق دارد|رنگ‌روغن یا آبرنگ؟ برای مبتدی‌ها|ریلز ۱۵ ثانیه‌ای یا ۶۰ ثانیه‌ای؟","۵ مقایسه مفید در حوزه‌ات بنویس."],
+["قلاب عددی و لیستی","با عدد ساختار و سرعت وعده می‌دهد.","[عدد] + [چیز] + [منفعت]","۳ اشتباه که بازدید ریلزت را نصف می‌کند|۷ ایده محتوا برای هنرمندان|۱ تغییر کوچک در ثانیه اول","۱۰ قلاب عددی با عددهای متفاوت بنویس."]];
+const TN=TECH.map(t=>t[0]);
+let S={done:{},notes:{},hooks:[]},ed=null,flt="all";
+try{Object.assign(S,JSON.parse(localStorage.getItem("hooklab")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hooklab",JSON.stringify(S))}catch(e){}};
+const fa=n=>Number(n).toLocaleString("fa-IR"),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cnt=()=>Object.keys(S.done).filter(k=>S.done[k]).length;
+const cur=()=>{for(let i=1;i<=14;i++)if(!S.done[i])return i;return 14};
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+function modal(v){$("modal").classList.toggle("on",!!v)}
+function doReset(){S={done:{},notes:{},hooks:S.hooks};save();modal(0);location.hash="home";render();toast("برنامه بازنشانی شد")}
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+function home(){const c=cnt(),p=Math.round(c/14*100),d=cur();
+let g="";for(let i=1;i<=14;i++)g+=`<a class="dot ${S.done[i]?"done":""} ${i==d&&c<14?"cur":""}" href="#day-${i}">${S.done[i]?"✓":fa(i)}</a>`;
+return `<div class="card hero"><div class="logo">HOOK <b>LAB</b></div><div>آزمایشگاه قلاب‌نویسی</div><div class="tag" style="font-size:.9rem">ارائه‌شده توسط Roshana studio · طراح: شیدا دشتبانی</div><p class="tag">۱۴ روز تا حرفه‌ای شدن در قلاب‌نویسی</p><p>یک برنامه تمرینی کوتاه و کاربردی برای تولیدکنندگان محتوا، صاحبان پیج و هنرمندان؛ هر روز یک تمرین، بدون ثبت‌نام.</p>${bar(p)}<p>${fa(c)} از ${fa(14)} روز تکمیل شد · ${fa(p)}٪</p><a class="btn ac" href="#day-${d}">${c==0?"شروع تمرین":c==14?"مرور تمرین‌ها":"ادامه تمرین"}</a></div>
+<div class="card"><h3>روز جاری: ${c==14?"پایان دوره 🎉":"روز "+fa(d)}</h3><p class="mu">${c==14?"همه تمرین‌ها را کامل کردی.":esc(DAYS[d-1][0])}</p><div class="grid">${g}</div>${c==14?`<p><a class="btn" href="#finish">صفحه پایان دوره</a></p>`:""}</div>
+<div class="row"><button class="btn gh sm" onclick="modal(1)">بازنشانی برنامه</button></div>`}
+function day(n){const D=DAYS[n-1],dn=S.done[n];
+return `<a class="mu" href="#home">→ بازگشت</a><div class="card"><span class="chip">روز ${fa(n)} از ۱۴ ${dn?"· ✓ انجام‌شده":""}</span><h2>${D[0]}</h2><p>${D[1]}</p><h3>🎯 هدف</h3><p>${D[2]}</p><h3>مراحل</h3><ol>${D[3].split("|").map(s=>`<li>${s}</li>`).join("")}</ol></div>
+<div class="card"><h3>✍️ فضای نوشتن</h3><p class="mu">هر قلاب را در یک خط بنویس.</p><textarea id="note" placeholder="قلاب‌هایت را اینجا بنویس…">${esc(S.notes[n]||"")}</textarea><div class="row"><button class="btn" onclick="saveNote(${n})">ثبت تمرین</button><button class="btn gh" onclick="toNB(${n})">افزودن خط‌ها به دفترچه</button><button class="btn ac" onclick="finish(${n})">${dn?"لغو تکمیل روز":"تکمیل روز ✓"}</button></div></div>
+<div class="row" style="justify-content:space-between">${n>1?`<a class="btn gh sm" href="#day-${n-1}">روز قبل</a>`:"<span></span>"}${n<14?`<a class="btn gh sm" href="#day-${n+1}">روز بعد</a>`:""}</div>`}
+function saveNote(n){S.notes[n]=$("note").value;save();toast("تمرین ثبت شد ✓")}
+function toNB(n){const L=$("note").value.split("\n").map(s=>s.trim()).filter(Boolean);S.notes[n]=$("note").value;if(!L.length)return toast("چیزی برای افزودن نیست");L.forEach(t=>S.hooks.unshift({id:Date.now()+Math.random(),topic:"تمرین روز "+fa(n),tech:"",text:t,fav:false}));save();toast(fa(L.length)+" قلاب به دفترچه اضافه شد")}
+function finish(n){S.notes[n]=$("note").value;if(S.done[n]){delete S.done[n];save();render();return}S.done[n]=true;save();if(cnt()==14){location.hash="finish"}else{toast("آفرین! روز "+fa(n)+" کامل شد 🎉");render()}}
+function tools(){return `<h2>🧰 جعبه ابزار قلاب‌نویسی</h2><p class="mu">۸ تکنیک اصلی؛ روی هر کدام بزن.</p>`+TECH.map((t,i)=>`<details class="card"><summary><b>${fa(i+1)}. ${t[0]}</b></summary><p>${t[1]}</p><b>فرمول:</b><div class="ex">${t[2]}</div><b>مثال‌ها:</b>${t[3].split("|").map(e=>`<div class="ex">«${e}»</div>`).join("")}<b>تمرین پیشنهادی:</b><p>${t[4]}</p></details>`).join("")}
+function nb(){const e=S.hooks.find(h=>h.id===ed)||{topic:"",tech:"",text:""};
+const L=S.hooks.filter(h=>flt=="all"||h.fav);
+return `<h2>📓 دفترچه قلاب‌ها</h2><div class="card"><input id="ht" placeholder="موضوع" value="${esc(e.topic)}"><select id="hk"><option value="">تکنیک (اختیاری)</option>${TN.map(t=>`<option ${t==e.tech?"selected":""}>${t}</option>`).join("")}</select><textarea id="hx" style="min-height:90px" placeholder="متن قلاب">${esc(e.text)}</textarea><div class="row"><button class="btn" onclick="addH()">${ed?"ذخیره ویرایش":"ثبت قلاب"}</button>${ed?`<button class="btn gh" onclick="ed=null;render()">انصراف</button>`:""}</div></div>
+<div class="row"><button class="btn ${flt=="all"?"":"gh"} sm" onclick="flt='all';render()">همه (${fa(S.hooks.length)})</button><button class="btn ${flt=="fav"?"":"gh"} sm" onclick="flt='fav';render()">⭐ موردعلاقه</button></div>
+${L.length?L.map(h=>`<div class="card"><div class="row"><span class="chip">${esc(h.topic||"بدون موضوع")}</span>${h.tech?`<span class="chip">${esc(h.tech)}</span>`:""}</div><p>«${esc(h.text)}»</p><div class="row"><button class="btn gh sm" onclick="fav(${h.id})">${h.fav?"⭐ حذف از علاقه‌ها":"☆ علاقه‌مندی"}</button><button class="btn gh sm" onclick="ed=${h.id};render();scrollTo(0,0)">ویرایش</button><button class="btn dn sm" onclick="delH(${h.id})">حذف</button></div></div>`).join(""):`<p class="mu">هنوز قلابی ثبت نشده است.</p>`}`}
+function addH(){const t=$("hx").value.trim();if(!t)return toast("متن قلاب را بنویس");const o={topic:$("ht").value.trim(),tech:$("hk").value,text:t};
+if(ed){Object.assign(S.hooks.find(h=>h.id===ed),o);ed=null}else S.hooks.unshift({id:Date.now()+Math.random(),fav:false,...o});save();render();toast("ذخیره شد ✓")}
+function fav(id){const h=S.hooks.find(x=>x.id===id);h.fav=!h.fav;save();render()}
+function delH(id){S.hooks=S.hooks.filter(h=>h.id!==id);save();render()}
+function fin(){const c=cnt();if(c<14)return `<div class="card"><h2>پایان دوره</h2><p>هنوز ${fa(14-c)} روز مانده است.</p>${bar(Math.round(c/14*100))}<a class="btn" href="#day-${cur()}">ادامه تمرین</a></div>`;
+return `<div class="card hero"><div style="font-size:3rem">🏆</div><h2>تبریک!</h2><p>تو حالا یک قدم به قلاب‌نویسی حرفه‌ای نزدیک‌تری</p>${bar(100)}<p>پیشرفت: ${fa(100)}٪ · روزهای تکمیل‌شده: ${fa(c)} از ${fa(14)}</p><p>قلاب‌های ثبت‌شده در دفترچه: ${fa(S.hooks.length)}</p><div class="row" style="justify-content:center"><a class="btn ac" href="#notebook">دیدن دفترچه</a><a class="btn ac" href="https://instagram.com/roshanaaco" target="_blank" rel="noopener">ما را دنبال کن @roshanaaco</a><button class="btn gh" onclick="modal(1)">شروع مجدد برنامه</button></div></div>`}
+function foot(){return `<div class="card" style="text-align:center"><b>Roshana studio</b><div class="mu">طراحی و ساخت: شیدا دشتبانی</div><a class="btn gh sm" href="https://instagram.com/roshanaaco" target="_blank" rel="noopener">اینستاگرام @roshanaaco</a></div>`}
+function render(){const h=location.hash.slice(1)||"home";let v=h,html;
+if(h.startsWith("day-")){const n=+h.slice(4);if(n>=1&&n<=14){html=day(n);v="home"}else{html=home();v="home"}}
+else if(h=="tools")html=tools();else if(h=="notebook")html=nb();else if(h=="finish"){html=fin();v="home"}else{html=home();v="home"}
+$("app").innerHTML=html+foot();
+$("nav").innerHTML=[["home","🏠","خانه"],["tools","🧰","ابزار"],["notebook","📓","دفترچه"]].map(a=>`<a href="#${a[0]}" class="${v==a[0]?"on":""}"><span>${a[1]}</span>${a[2]}</a>`).join("");}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
+</script>
+</body>
+</html>
